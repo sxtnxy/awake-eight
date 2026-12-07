@@ -1,0 +1,9 @@
+{
+  "Sources/CoffeeIcon.swift": "b885089ae00ede2c54bd9715613b9d96fe1e83f49b6623cde272f6037a8a67a8",
+  "Sources/LidMonitor.swift": "c086897efc9c5c3f21cc316620c7c025894359fd289cca499c238bff9c3330a1",
+  "Sources/Session.swift": "15810092749f974d47d6edc86b8d3e64d826381ba9655c016dac3eab97b5d84f",
+  "Sources/SessionSelection.swift": "83895eb0836b1862262247e04a7380933172dfd1b03ff9f0b49806c2eec3270c",
+  "Sources/main.swift": "167f2d174f4ce3d3eef35f9db876d8b2895857d55ccef8443d18cf1c3664c9de",
+  "Assets/AppIcon.icns": "0f5a194cfe054e014913b82abcd8f71f2075038d70f1a5f38eece616cf07f507",
+  "Assets/AppIcon.png": "c9ae6e64580d53bf4a5d6279c583ab6267be8292f500a7dfe6272ed584e7bff8"
+}

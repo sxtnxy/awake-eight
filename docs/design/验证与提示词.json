@@ -1,0 +1,23 @@
+{
+  "version": "1.2.3",
+  "actual_installed_app": "<installed-app>",
+  "canonical_app": "<local-project>/outputs/Awake Eight.app",
+  "previous_installed_version": "1.2.1",
+  "previously_updated_copy": "outputs/Awake Eight.app",
+  "root_cause": "Pre-masked rounded artwork with transparent padding triggered an additional system background plate; actual Applications copy had not been updated.",
+  "fix": "Opaque full-bleed square artwork; macOS supplies one rounded mask. Replace complete installed bundle and register unique icon resource AppIconFullBleed.",
+  "png_size": [
+    1024,
+    1024
+  ],
+  "png_mode": "RGB",
+  "signature_verified": true,
+  "finder_visual_verification": {
+    "observed": true,
+    "result": "Extra inner gray background plate removed; lavender tile now matches neighboring application icon size.",
+    "selection_highlight": "Finder selection highlight remains only while the item is selected."
+  },
+  "runtime_logic": "unchanged",
+  "tool": "built-in image_gen",
+  "edit_prompt": "Keep centered glass cup and half-full violet liquid. Remove the pre-rounded tile and inset bevel; extend an opaque pearl-lilac background to every square edge and corner. No transparent margins. macOS applies the rounded mask."
+}

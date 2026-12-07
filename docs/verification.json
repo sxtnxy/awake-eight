@@ -1,0 +1,18 @@
+{
+  "version": "1.3.1",
+  "architectures": [
+    "x86_64",
+    "arm64"
+  ],
+  "minimum_macos": "13.0",
+  "package_signature_verified": true,
+  "extracted_package_matches_build": true,
+  "lifecycle_checks_passed": 21,
+  "click_controller_checks": "normal cycle, rapid double-click, rapid triple-click passed",
+  "icon_checks": "100/75/50/25/0% rendered liquid decreases; opaque full-bleed app icon",
+  "intel_execution": "cross-compiled and packaged; no physical Intel Mac execution performed",
+  "other_computer_installation": "not yet performed",
+  "signing": "local ad-hoc signature; no Developer ID notarization",
+  "installer_checks": "bash syntax verified; current computer installation not changed",
+  "runtime_source_change": "none; packaging and portable project layout only"
+}
