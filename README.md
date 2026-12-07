@@ -8,10 +8,11 @@
 
 支持 macOS 13 或更新版本。通用安装包同时包含 Apple 芯片和 Intel 架构。
 
-1. 登录拥有本私人仓库访问权限的 GitHub 账号。
-2. [下载通用安装包](dist/AwakeEight-v1.3.1-universal.zip?raw=true)。
-3. 解压 ZIP，将 `Awake Eight.app` 拖进「应用程序」。
-4. 双击 App。菜单栏出现空杯图标，点击后开始保活。
+仓库公开，无需登录即可下载安装包。
+
+1. [下载通用安装包](dist/AwakeEight-v1.3.1-universal.zip?raw=true)。
+2. 解压 ZIP，将 `Awake Eight.app` 拖进「应用程序」。
+3. 双击 App。菜单栏出现空杯图标，点击后开始保活。
 
 当前安装包使用本地临时签名，尚未通过 Apple 公证。触发条件：首次打开被 macOS 拦截；动作：核对文件来源后，由本人在「系统设置 → 隐私与安全」按系统提示确认打开。组织管理的电脑仍受其安全策略限制。参见 [Apple 打开 App 的说明](https://support.apple.com/en-us/102445)。
 
