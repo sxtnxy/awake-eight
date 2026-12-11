@@ -45,18 +45,16 @@ extension AppDelegate {
         toggle()
         expect(.eightHours, seconds: 28800, level: 1)
         toggle()
-        expect(.fourHours, seconds: 14400, level: 0.5)
-        toggle()
         expectOff()
 
         // Do not pump the main run loop between actions: callbacks from old helpers remain queued.
         toggle(); toggle()
-        expect(.fourHours, seconds: 14400, level: 0.5)
-        toggle()
         expectOff()
         toggle(); toggle(); toggle()
+        expect(.eightHours, seconds: 28800, level: 1)
+        toggle()
         expectOff()
-        print("PASS shipping click handler: normal cycle, rapid double-click, rapid triple-click")
+        print("PASS shipping click handler: 2-state toggle, rapid double-click, rapid triple-click")
     }
 }
 

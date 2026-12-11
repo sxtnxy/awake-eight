@@ -143,10 +143,10 @@ p.wait(timeout=6)
 check(p.returncode == 0 and read(prefs) == 300,
       "lid-close auto-off also works with managed screen saver preferences")
 
-p, prefs, ready = launch("four-hour-preset", seconds=14400)
+p, prefs, ready = launch("eight-hour-preset", seconds=28800)
 remaining = ready["expiresAt"] + 978307200 - time.time()
-check(14390 < remaining <= 14400, "four-hour session uses a real four-hour guard deadline")
+check(28790 < remaining <= 28800, "eight-hour session uses a real eight-hour guard deadline")
 stop(p)
-check(read(prefs) == 300, "leaving the four-hour preset restores the original preferences")
+check(read(prefs) == 300, "leaving the eight-hour preset restores the original preferences")
 
 print(f"\n{len(checks)} lifecycle checks passed. Test data: {ROOT}")

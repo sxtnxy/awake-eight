@@ -195,7 +195,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func chooseEightHours() { select(.eightHours) }
-    @objc private func chooseFourHours() { select(.fourHours) }
     @objc private func turnOff() { select(.off) }
 
     private func stopSynchronously() {
@@ -225,8 +224,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             "保持唤醒中 · \(screenSaverPaused ? "自动屏保已暂停" : "屏保由组织管理，仍可能锁屏") · 左键\(selection.nextAction) · 右键菜单" :
             "\(lastStopReason.map { $0 + " " } ?? "")左键开启 8 小时保活 · 右键查看菜单")
         button.setAccessibilityLabel(active ?
-            "保活已开启，杯中液位 \(Int(ceil(presentation.fillLevel * 100)))%；点击\(selection.nextAction)" :
-            "保活已关闭；点击开启 8 小时")
+            "干劲满满，保活已开启；点击\(selection.nextAction)" :
+            "正在睡觉，保活已关闭；点击开启 8 小时")
     }
 
     private func showMenu() {
@@ -239,7 +238,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let formatter = DateFormatter()
             formatter.dateFormat = "M 月 d 日 HH:mm"
             label("已开启 · \(formatter.string(from: end)) 自动关闭")
-            label(selection == .fourHours ? "半杯档 · 4 小时" : "满杯档 · 8 小时")
             label(screenSaverPaused ? "自动屏保已暂停" : "屏保由组织管理，仍可能锁屏")
         } else {
             label("已关闭 · 使用系统原有设置")
@@ -248,9 +246,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if failure != nil { label("上次操作未完成，点击「查看详情」") }
         menu.addItem(.separator())
         for (title, action, mode) in [
-            ("满杯 · 从现在起 8 小时", #selector(chooseEightHours), SessionSelection.eightHours),
-            ("半杯 · 从现在起 4 小时", #selector(chooseFourHours), SessionSelection.fourHours),
-            ("空杯 · 关闭保活", #selector(turnOff), SessionSelection.off),
+            ("充满干劲 · 从现在起 8 小时", #selector(chooseEightHours), SessionSelection.eightHours),
+            ("休息睡觉 · 关闭保活", #selector(turnOff), SessionSelection.off),
         ] {
             let item = NSMenuItem(title: title, action: action, keyEquivalent: "")
             item.target = self
@@ -263,7 +260,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(detail)
         }
         menu.addItem(.separator())
-        label("左键循环：8 小时 → 4 小时 → 关闭")
+        label("左键切换：开启 8 小时 ↔ 关闭")
         label("合盖自动关闭 · 开盖保持关闭")
         label("手动锁屏与组织策略保持有效")
         menu.addItem(.separator())
@@ -319,7 +316,7 @@ if CommandLine.arguments.contains("--quit-running") {
         RunLoop.current.run(until: Date().addingTimeInterval(0.1))
     }
     if running.contains(where: { !$0.isTerminated }) {
-        fputs("App 未退出，请在咖啡杯菜单选择「退出并恢复设置」。\n", stderr)
+        fputs("App 未退出，请在菜单栏图标菜单选择「退出并恢复设置」。\n", stderr)
         exit(1)
     }
     print("Closed \(running.count) running Awake Eight app(s).")
